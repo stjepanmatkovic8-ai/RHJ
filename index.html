@@ -128,8 +128,6 @@
 <div id="modal-container" class="modal-backdrop hidden" onclick="handleBackdropClick(event)"></div>
 
 <script>
-window.onerror = (msg, src, line) => { alert(msg + " @ " + line); };
-
 const RETRO_ERAS = [1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003];
 const ACTIVE_ERA_KEY = "retro_hj_active_era_v1";
 const THEME_KEY = "retro_hj_theme_v1";
@@ -1805,7 +1803,7 @@ function updateEternalMedalTable(key, ath, mk) {
   row[mk]++; tbl.sort((a,b) => (b.gold-a.gold) || (b.silver-a.silver) || (b.bronze-a.bronze));
 }
 
-function recordCompetitionOutcome(place, mark, missedInQual, finalStandings) {
+  function recordCompetitionOutcome(place, mark, missedInQual, finalStandings) {
   const p = state.player, ev = liveComp.ev, w = state.world;
   const topMark = Array.isArray(finalStandings) && finalStandings.length
     ? Math.max(...finalStandings.map(a => Number(a.best ?? a.mark ?? 0)))
@@ -1839,29 +1837,6 @@ function recordCompetitionOutcome(place, mark, missedInQual, finalStandings) {
   liveComp.crBrokenByPlayer = false;
 }
 
-  );
-  ev.completed = true; ev.userResult = { place, mark, missedInQual, crBroken };
-  p.seasonPoints += Math.round(ev.prestige * (place===1?1.5:place===2?1.25:place===3?1.1:Math.max(0.2,(13-place)*0.08)));
-  p.compHistory.unshift({ year:w.year, eventName:ev.name, eventDate:ev.eventDate||"", iso:ev.iso, type:ev.type, env:ev.env, place:missedInQual?`${place}. (Q)`:`${place}.`, mark, medal:(!missedInQual&&place<=3)?place:0, crBroken });
-  if (!missedInQual && finalStandings) {
-    const keys = ["gold","silver","bronze"];
-    finalStandings.slice(0, 3).forEach((ath, i) => {
-      if (ev.type==="OG") { updateEternalMedalTable("OG",ath,keys[i]); const r=w.roster.find(x=>x.name===ath.name); if(r) r.medalsOG=(r.medalsOG||0)+1; }
-      else if (ev.type==="WC") { updateEternalMedalTable("WC",ath,keys[i]); const r=w.roster.find(x=>x.name===ath.name); if(r) r.medalsWC=(r.medalsWC||0)+1; }
-      else if (ev.type==="WIC") updateEternalMedalTable("WIC",ath,keys[i]);
-      else if (ev.type==="CC" && ev.contFilter) updateEternalMedalTable("CC_"+ev.contFilter,ath,keys[i]);
-      else if (ev.type==="CIC" && ev.contFilter==="EUR") updateEternalMedalTable("CIC_EUR",ath,keys[i]);
-    });
-  }
-  if (!missedInQual && place <= 3) {
-    const mk = place===1?"gold":place===2?"silver":"bronze", entry = { year:w.year, event:ev.name, iso:ev.iso, mark, crBroken };
-    if (MAJOR_EVENT_TYPES.includes(ev.type)) { const cat = ev.type==="CIC"?"CC":ev.type; p.medals[cat][mk]++; p.medals[cat].items.push(entry); }
-    else if (ev.type==="NC") { if (!p.medals.NC) p.medals.NC = { gold:0, silver:0, bronze:0, items:[] }; p.medals.NC[mk]++; p.medals.NC.items.push(entry); }
-    else if (ev.type==="DL_FINAL") p.medals.DL[mk]++;
-  }
-  p.fatigue = Math.max(0, p.fatigue - (p.focus === "recovery" ? 14 : 8));
-  liveComp.crBrokenByPlayer = false;
-}
 
 function getLastHeightSemafor(a) {
   const hist = a.history || {};
