@@ -1685,9 +1685,12 @@ function checkAndRecordMarks(h) {
   }
 
   if (h > ev.cr) {
-    ev.cr = h;
-    if (MAJOR_EVENT_TYPES.includes(ev.type)) { liveComp.crBrokenByPlayer = true; tags.push("CR!"); upsertRecord(p.recordsBroken, `CR (${ev.name}):`, `CR (${ev.name}): ${h.toFixed(2)} m (${w.year}.)`); recordPlayerAchievement(`cr_${ev.type}`, "Rekord prvenstva (CR)", `CR (${ev.name})`, h, w.year, ev.name, ev.iso); }
+  ev.cr = h;
+  if (MAJOR_EVENT_TYPES.includes(ev.type)) {
+    liveComp.crBrokenByPlayer = true;
+    tags.push("CR!");
   }
+}
   if (ev.type === "OG") {
     if (h > w.or.mark) { w.or = { mark:h, holder:p.name, code:p.code, year:w.year }; tags.push("OR!"); upsertRecord(p.recordsBroken, "Olimpijski rekord:", `Olimpijski rekord: ${h.toFixed(2)} m (${w.year}.)`); recordPlayerAchievement("or_og", "Olimpijski rekord (OR)", "Olimpijski rekord", h, w.year, ev.name, ev.iso); }
     else if (h === w.or.mark && w.or.holder !== p.name) tags.push("=OR");
