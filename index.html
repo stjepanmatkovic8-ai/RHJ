@@ -807,22 +807,99 @@ const OUTDOOR_MEETINGS_POOL = [
 ];
 
 const KNOWN_HOSTS = {
-  WC:{1993:{city:"Stuttgart",iso:"de"},1995:{city:"Göteborg",iso:"se"},1997:{city:"Atena",iso:"gr"},1999:{city:"Sevilla",iso:"es"},2001:{city:"Edmonton",iso:"ca"},2003:{city:"Pariz",iso:"fr"},2005:{city:"Helsinki",iso:"fi"}},
-  WIC:{1993:{city:"Toronto",iso:"ca"},1995:{city:"Barcelona",iso:"es"},1997:{city:"Pariz",iso:"fr"},1999:{city:"Maebashi",iso:"jp"},2001:{city:"Lisabon",iso:"pt"},2003:{city:"Birmingham",iso:"gb"},2004:{city:"Budimpešta",iso:"hu"}},
-  OG:{1992:{city:"Barcelona",iso:"es"},1996:{city:"Atlanta",iso:"us"},2000:{city:"Sydney",iso:"au"},2004:{city:"Atena",iso:"gr"}},
-  EUR_OUT:{1994:{city:"Helsinki",iso:"fi"},1998:{city:"Budimpešta",iso:"hu"},2002:{city:"München",iso:"de"},2006:{city:"Göteborg",iso:"se"}},
-  EUR_IN:{1994:{city:"Pariz",iso:"fr"},1996:{city:"Stockholm",iso:"se"},1998:{city:"Valencia",iso:"es"},2000:{city:"Gent",iso:"be"},2002:{city:"Beč",iso:"at"}},
-  AFR:{1993:{city:"Durban",iso:"za"},1996:{city:"Yaoundé",iso:"cm"},1998:{city:"Dakar",iso:"sn"},2000:{city:"Alžir",iso:"dz"},2002:{city:"Radès",iso:"tn"}},
-  ASI:{1993:{city:"Manila",iso:"ph"},1995:{city:"Jakarta",iso:"id"},1998:{city:"Fukuoka",iso:"jp"},2000:{city:"Jakarta",iso:"id"},2002:{city:"Colombo",iso:"lk"},2003:{city:"Manila",iso:"ph"}},
-  NAM:{1995:{city:"Mar del Plata",iso:"ar"},1999:{city:"Winnipeg",iso:"ca"},2003:{city:"Santo Domingo",iso:"do"}},
-  SAM:{1993:{city:"Lima",iso:"pe"},1995:{city:"Manaus",iso:"br"},1997:{city:"Mar del Plata",iso:"ar"},1999:{city:"Bogotá",iso:"co"},2001:{city:"Manaus",iso:"br"},2003:{city:"Barquisimeto",iso:"ve"}},
-  OCE:{1994:{city:"Auckland",iso:"nz"},1996:{city:"Townsville",iso:"au"},1998:{city:"Nuku'alofa",iso:"to"},2000:{city:"Adelaide",iso:"au"},2002:{city:"Christchurch",iso:"nz"}}
+  WC:{
+    1993:{city:"Stuttgart",iso:"de"},1995:{city:"Göteborg",iso:"se"},1997:{city:"Atena",iso:"gr"},1999:{city:"Sevilla",iso:"es"},
+    2001:{city:"Edmonton",iso:"ca"},2003:{city:"Pariz",iso:"fr"},2005:{city:"Helsinki",iso:"fi"},2007:{city:"Osaka",iso:"jp"},
+    2009:{city:"Berlin",iso:"de"},2011:{city:"Daegu",iso:"kr"},2013:{city:"Moskva",iso:"ru"},2015:{city:"Peking",iso:"cn"},
+    2017:{city:"London",iso:"gb"},2019:{city:"Doha",iso:"qa"},2022:{city:"Eugene",iso:"us"},2023:{city:"Budimpešta",iso:"hu"},
+    2025:{city:"Tokio",iso:"jp"}
+  },
+  WIC:{
+    1993:{city:"Toronto",iso:"ca"},1995:{city:"Barcelona",iso:"es"},1997:{city:"Pariz",iso:"fr"},1999:{city:"Maebashi",iso:"jp"},
+    2001:{city:"Lisabon",iso:"pt"},2003:{city:"Birmingham",iso:"gb"},2004:{city:"Budimpešta",iso:"hu"},2006:{city:"Moskva",iso:"ru"},
+    2008:{city:"Valencia",iso:"es"},2010:{city:"Doha",iso:"qa"},2012:{city:"Istanbul",iso:"tr"},2014:{city:"Sopot",iso:"pl"},
+    2016:{city:"Portland",iso:"us"},2018:{city:"Birmingham",iso:"gb"},2022:{city:"Beograd",iso:"rs"},2024:{city:"Glasgow",iso:"gb"},
+    2025:{city:"Nanjing",iso:"cn"},2026:{city:"Toruń",iso:"pl"}
+  },
+  OG:{
+    1992:{city:"Barcelona",iso:"es"},1996:{city:"Atlanta",iso:"us"},2000:{city:"Sydney",iso:"au"},2004:{city:"Atena",iso:"gr"},
+    2008:{city:"Peking",iso:"cn"},2012:{city:"London",iso:"gb"},2016:{city:"Rio de Janeiro",iso:"br"},2021:{city:"Tokio",iso:"jp"},
+    2024:{city:"Pariz",iso:"fr"}
+  },
+  EUR_OUT:{
+    1994:{city:"Helsinki",iso:"fi"},1998:{city:"Budimpešta",iso:"hu"},2002:{city:"München",iso:"de"},2006:{city:"Göteborg",iso:"se"},
+    2010:{city:"Barcelona",iso:"es"},2012:{city:"Helsinki",iso:"fi"},2014:{city:"Zürich",iso:"ch"},2016:{city:"Amsterdam",iso:"nl"},
+    2018:{city:"Berlin",iso:"de"},2022:{city:"München",iso:"de"},2024:{city:"Rim",iso:"it"},2026:{city:"Birmingham",iso:"gb"}
+  },
+  EUR_IN:{
+    1994:{city:"Pariz",iso:"fr"},1996:{city:"Stockholm",iso:"se"},1998:{city:"Valencia",iso:"es"},2000:{city:"Gent",iso:"be"},
+    2002:{city:"Beč",iso:"at"},2005:{city:"Madrid",iso:"es"},2007:{city:"Birmingham",iso:"gb"},2009:{city:"Torino",iso:"it"},
+    2011:{city:"Pariz",iso:"fr"},2013:{city:"Göteborg",iso:"se"},2015:{city:"Prag",iso:"cz"},2017:{city:"Beograd",iso:"rs"},
+    2019:{city:"Glasgow",iso:"gb"},2021:{city:"Toruń",iso:"pl"},2023:{city:"Istanbul",iso:"tr"},2025:{city:"Apeldoorn",iso:"nl"}
+  },
+  AFR:{
+    1993:{city:"Durban",iso:"za"},1996:{city:"Yaoundé",iso:"cm"},1998:{city:"Dakar",iso:"sn"},2000:{city:"Alžir",iso:"dz"},
+    2002:{city:"Radès",iso:"tn"},2004:{city:"Brazzaville",iso:"cg"},2006:{city:"Bambous",iso:"mu"},2008:{city:"Adis Abeba",iso:"et"},
+    2010:{city:"Nairobi",iso:"ke"},2012:{city:"Porto-Novo",iso:"bj"},2014:{city:"Marrakech",iso:"ma"},2016:{city:"Durban",iso:"za"},
+    2018:{city:"Asaba",iso:"ng"},2022:{city:"Saint-Pierre",iso:"mu"},2024:{city:"Douala",iso:"cm"},2026:{city:"Accra",iso:"gh"}
+  },
+  ASI:{
+    1993:{city:"Manila",iso:"ph"},1995:{city:"Jakarta",iso:"id"},1998:{city:"Fukuoka",iso:"jp"},2000:{city:"Jakarta",iso:"id"},
+    2002:{city:"Colombo",iso:"lk"},2003:{city:"Manila",iso:"ph"},2005:{city:"Incheon",iso:"kr"},2007:{city:"Amman",iso:"jo"},
+    2009:{city:"Guangzhou",iso:"cn"},2011:{city:"Kobe",iso:"jp"},2013:{city:"Pune",iso:"in"},2015:{city:"Wuhan",iso:"cn"},
+    2017:{city:"Bhubaneswar",iso:"in"},2019:{city:"Doha",iso:"qa"},2023:{city:"Bangkok",iso:"th"},2025:{city:"Gumi",iso:"kr"}
+  },
+  NAM:{
+    1995:{city:"Mar del Plata",iso:"ar"},1999:{city:"Winnipeg",iso:"ca"},2003:{city:"Santo Domingo",iso:"do"},
+    2007:{city:"Rio de Janeiro",iso:"br"},2011:{city:"Guadalajara",iso:"mx"},2015:{city:"Toronto",iso:"ca"},
+    2019:{city:"Lima",iso:"pe"},2023:{city:"Santiago",iso:"cl"}
+  },
+  SAM:{
+    1993:{city:"Lima",iso:"pe"},1995:{city:"Manaus",iso:"br"},1997:{city:"Mar del Plata",iso:"ar"},1999:{city:"Bogotá",iso:"co"},
+    2001:{city:"Manaus",iso:"br"},2003:{city:"Barquisimeto",iso:"ve"},2005:{city:"Cali",iso:"co"},2007:{city:"São Paulo",iso:"br"},
+    2009:{city:"Lima",iso:"pe"},2011:{city:"Buenos Aires",iso:"ar"},2013:{city:"Cartagena",iso:"co"},2015:{city:"Lima",iso:"pe"},
+    2017:{city:"Asunción",iso:"py"},2019:{city:"Lima",iso:"pe"},2021:{city:"Guayaquil",iso:"ec"},2023:{city:"São Paulo",iso:"br"},
+    2025:{city:"Mar del Plata",iso:"ar"}
+  },
+  OCE:{
+    1994:{city:"Auckland",iso:"nz"},1996:{city:"Townsville",iso:"au"},1998:{city:"Nuku'alofa",iso:"to"},2000:{city:"Adelaide",iso:"au"},
+    2002:{city:"Christchurch",iso:"nz"},2004:{city:"Townsville",iso:"au"},2006:{city:"Apia",iso:"ws"},2008:{city:"Saipan",iso:"mp"},
+    2010:{city:"Cairns",iso:"au"},2012:{city:"Cairns",iso:"au"},2014:{city:"Rarotonga",iso:"ck"},2015:{city:"Cairns",iso:"au"},
+    2017:{city:"Suva",iso:"fj"},2019:{city:"Townsville",iso:"au"},2022:{city:"Mackay",iso:"au"},2024:{city:"Suva",iso:"fj"},
+    2026:{city:"Darwin",iso:"au"}
+  }
 };
 
 function getSeasonFinalLabel(year) {
-  if (year <= 2002) return { name:"IAAF Grand Prix Final (Monako)", iso:"mc", cr:2.06 };
-  if (year <= 2009) return { name:"World Athletics Final (Monako)", iso:"mc", cr:2.06 };
-  return { name:"Diamond League Final (Bruxelles)", iso:"be", cr:2.05 };
+  const gp = {
+    1993:{c:"London",i:"gb"},1994:{c:"Pariz",i:"fr"},1995:{c:"Monako",i:"mc"},
+    1996:{c:"Milano",i:"it"},1997:{c:"Fukuoka",i:"jp"},1998:{c:"Moskva",i:"ru"},
+    1999:{c:"München",i:"de"},2000:{c:"Doha",i:"qa"},2001:{c:"Melbourne",i:"au"},
+    2002:{c:"Pariz",i:"fr"}
+  };
+  const waf = {
+    2003:{c:"Monako",i:"mc"},2004:{c:"Monako",i:"mc"},2005:{c:"Monako",i:"mc"},
+    2006:{c:"Stuttgart",i:"de"},2007:{c:"Stuttgart",i:"de"},2008:{c:"Stuttgart",i:"de"},
+    2009:{c:"Solun",i:"gr"}
+  };
+  if (year <= 2002) {
+    const h = gp[year] || { c:"Monako", i:"mc" };
+    return { name:`IAAF Grand Prix Final (${h.c})`, iso:h.i, cr:2.06 };
+  }
+  if (year <= 2009) {
+    const h = waf[year] || { c:"Stuttgart", i:"de" };
+    return { name:`World Athletics Final (${h.c})`, iso:h.i, cr:2.06 };
+  }
+  const dl = {
+    2010:{c:"Bruxelles",i:"be"},2011:{c:"Zürich",i:"ch"},2012:{c:"Bruxelles",i:"be"},
+    2013:{c:"Bruxelles",i:"be"},2014:{c:"Zürich",i:"ch"},2015:{c:"Bruxelles",i:"be"},
+    2016:{c:"Bruxelles",i:"be"},2017:{c:"Zürich",i:"ch"},2018:{c:"Bruxelles",i:"be"},
+    2019:{c:"Zürich",i:"ch"},2021:{c:"Zürich",i:"ch"},2022:{c:"Zürich",i:"ch"},
+    2023:{c:"Eugene",i:"us"},2024:{c:"Bruxelles",i:"be"},2025:{c:"Zürich",i:"ch"},
+    2026:{c:"Bruxelles",i:"be"}
+  };
+  const h = dl[year] || (year % 2 === 0 ? { c:"Bruxelles", i:"be" } : { c:"Zürich", i:"ch" });
+  return { name:`Diamond League Final (${h.c})`, iso:h.i, cr:2.05 };
 }
 
 function getHostCity(category, year, contCode="EUR") {
