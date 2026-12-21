@@ -1576,9 +1576,20 @@ function calculateClearProbability(ath, height, approach="normal") {
     if (p.focus === "third_try" && (ath.attemptsOnCurrent.length === 2 || (ath.attemptsOnCurrent.length === 1 && height >= 1.94))) b += 4.0;
     if (p.focus === "regional_ace" && liveComp.stage === "final" && ["NC","CC","CIC"].includes(liveComp.ev.type)) b += 3.5;
   } else {
-    const aiCap = (ath.pb || 1.90) + (ath.jump >= 92 ? 0.03 : 0.01);
+    // AI nikad ne smije preskočiti 2.09 m (svjetski rekord ostaje tvoj)
+    if (height >= 2.09) return 0;
+
+    // Gornja granica po curi: najviše 2.08 m, umjereno iznad 2.00 m
+    const rawCap = (ath.pb || 1.90) + (ath.jump >= 92 ? 0.04 : (ath.jump >= 88 ? 0.03 : 0.01));
+    const aiCap = Math.min(2.08, rawCap);
+
+    // Lagani bonus za elitu između 2.00 i 2.06 m da bude tvrđa borba
+    if (height >= 2.00 && height <= 2.06 && ath.jump >= 89) b += 2.0;
+
+    // Kočnica iznad osobnog plafona i iznad 2.05 m
     if (height > aiCap) b -= (height - aiCap) * 320;
-    if (height >= 2.00 && !["OG","WC","WIC","DL_FINAL"].includes(liveComp.ev.type) && ath.jump < 91) b -= 8;
+    if (height >= 2.06 && ath.jump < 93) b -= (height - 2.05) * 260;
+    if (height >= 2.00 && !["OG","WC","WIC","DL_FINAL"].includes(liveComp.ev.type) && ath.jump < 90) b -= 6;
   }
   if (approach === "safe") b += 2.0;
   if (approach === "aggressive") b += (height >= 1.98 ? 3.0 : -2.0);
@@ -1587,6 +1598,7 @@ function calculateClearProbability(ath, height, approach="normal") {
   if (ath.attemptsOnCurrent.length === 2) prob += (ath.mental - 75) * 0.003;
   return Math.min(0.96, Math.max(0.02, prob));
 }
+
 function setPlayerStartHeight(h) {
   const me = liveComp.athletes.find(a => a.isPlayer);
   const targetH = +Number(h).toFixed(2);
