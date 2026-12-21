@@ -1843,14 +1843,14 @@ function renderLiveCompetition() {
     document.getElementById("app-root").innerHTML = `<div class="comp-header"><div class="muted"><strong>${evNum}</strong> • ${flagHtml(liveComp.ev.iso)} ${liveComp.ev.name}${dateSub} • ${liveComp.stage==="qual"?"KVALIFIKACIJE":"FINALE"}</div><h3 style="margin:6px 0;">Odaberi početnu visinu</h3><div class="row" style="margin-top:10px;">${hs.map(v=>`<button class="btn-secondary" onclick="setPlayerStartHeight(${v})">${v.toFixed(2)} m</button>`).join("")}</div></div>`;
     return;
   }
-  if (liveComp.finishedStage) {
+    if (liveComp.finishedStage) {
     const sorted = liveComp.standings, meIdx = sorted.findIndex(a => a.isPlayer), madeFinal = liveComp.stage==="qual" && meIdx < 12;
     const winner = sorted && sorted.length ? sorted[0] : null;
     const winnerHtml = winner
       ? `<div style="margin:2px 0 8px;font-size:.88rem;">🥇 Pobjednica: ${flagHtml(winner.code)} <span class="clickable-name" onclick="openAthleteProfile('${winner.name.replace(/'/g,"\\'")}')">${winner.name}</span> (${fmt(winner.best)})</div>`
       : "";
     const rows = sorted.map((a, i) => `<tr class="${a.isPlayer?"highlight-me":""}"><td style="padding:6px 2px;">${i+1}.</td><td style="padding:6px 3px;max-width:130px;overflow:hidden;text-overflow:ellipsis;">${flagHtml(a.code)} <span class="clickable-name" onclick="openAthleteProfile('${a.name.replace(/'/g,"\\'")}')">${a.name}</span></td><td style="padding:6px 3px;"><strong>${a.best ? a.best.toFixed(2) : "—"}</strong></td><td style="padding:6px 3px;"><span class="semafor-pill" style="padding:2px 4px;font-size:.7rem;">${formatSeriesSemafor(getLastHeightSemafor(a))}</span></td><td style="padding:6px 2px;text-align:center;">${a.totalMisses}</td></tr>`).join("");
-    const crBadge = (liveComp.crBrokenByPlayer && MAJOR_EVENT_TYPES.includes(liveComp.ev.type)) ? ` <span class="tag tag-rec">CR!</span>` : "";
+    const crBadge = (liveComp.crBrokenByPlayer && MAJOR_EVENT_TYPES.includes(liveComp.ev.type) && winner && winner.isPlayer && Number(winner.best || 0) >= Number(sorted[meIdx]?.best || 0)) ? ` <span class="tag tag-rec">CR!</span>` : "";
     document.getElementById("app-root").innerHTML = `<div class="comp-header"><div class="muted"><strong>${evNum}</strong> • ${flagHtml(liveComp.ev.iso)} ${liveComp.ev.name}${dateSub} • KRAJ</div><h3 style="margin:6px 0;">Osvojeno ${meIdx+1}. mjesto (${fmt(sorted[meIdx].best)})${crBadge}</h3>${winnerHtml}<button class="btn-primary" onclick="proceedAfterStage()">${liveComp.stage==="qual"&&madeFinal?"🔥 Nastavi u FINALE":"➡️ Povratak na sezonu"}</button></div><div class="card"><div class="card-title"><span>Službeni poredak</span></div><div class="table-wrap"><table style="font-size:.76rem;"><thead><tr><th style="padding:5px 2px;">#</th><th style="padding:5px 3px;">Atletičarka</th><th style="padding:5px 3px;">Rez.</th><th style="padding:5px 3px;">Ser.</th><th style="padding:5px 2px;text-align:center;">Ruš.</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
     return;
 }
