@@ -1713,7 +1713,15 @@ function updateEternalMedalTable(key, ath, mk) {
 
 function recordCompetitionOutcome(place, mark, missedInQual, finalStandings) {
   const p = state.player, ev = liveComp.ev, w = state.world;
-  const crBroken = Boolean(liveComp.crBrokenByPlayer && MAJOR_EVENT_TYPES.includes(ev.type));
+  const topMark = Array.isArray(finalStandings) && finalStandings.length
+    ? Math.max(...finalStandings.map(a => Number(a.best ?? a.mark ?? 0)))
+    : mark;
+  const wonOrTiedTop = !missedInQual && (place === 1 || Number(mark) >= topMark);
+  const crBroken = Boolean(
+    liveComp.crBrokenByPlayer &&
+    MAJOR_EVENT_TYPES.includes(ev.type) &&
+    wonOrTiedTop
+  );
   ev.completed = true; ev.userResult = { place, mark, missedInQual, crBroken };
   p.seasonPoints += Math.round(ev.prestige * (place===1?1.5:place===2?1.25:place===3?1.1:Math.max(0.2,(13-place)*0.08)));
   p.compHistory.unshift({ year:w.year, eventName:ev.name, eventDate:ev.eventDate||"", iso:ev.iso, type:ev.type, env:ev.env, place:missedInQual?`${place}. (Q)`:`${place}.`, mark, medal:(!missedInQual&&place<=3)?place:0, crBroken });
@@ -1727,6 +1735,8 @@ function recordCompetitionOutcome(place, mark, missedInQual, finalStandings) {
       else if (ev.type==="CIC" && ev.contFilter==="EUR") updateEternalMedalTable("CIC_EUR",ath,keys[i]);
     });
   }
+  liveComp.crBrokenByPlayer = false;
+}
   if (!missedInQual && place <= 3) {
     const mk = place===1?"gold":place===2?"silver":"bronze", entry = { year:w.year, event:ev.name, iso:ev.iso, mark, crBroken };
     if (MAJOR_EVENT_TYPES.includes(ev.type)) { const cat = ev.type==="CIC"?"CC":ev.type; p.medals[cat][mk]++; p.medals[cat].items.push(entry); }
