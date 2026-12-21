@@ -1738,8 +1738,6 @@ function recordCompetitionOutcome(place, mark, missedInQual, finalStandings) {
       else if (ev.type==="CIC" && ev.contFilter==="EUR") updateEternalMedalTable("CIC_EUR",ath,keys[i]);
     });
   }
-  liveComp.crBrokenByPlayer = false;
-}
   if (!missedInQual && place <= 3) {
     const mk = place===1?"gold":place===2?"silver":"bronze", entry = { year:w.year, event:ev.name, iso:ev.iso, mark, crBroken };
     if (MAJOR_EVENT_TYPES.includes(ev.type)) { const cat = ev.type==="CIC"?"CC":ev.type; p.medals[cat][mk]++; p.medals[cat].items.push(entry); }
@@ -1747,6 +1745,7 @@ function recordCompetitionOutcome(place, mark, missedInQual, finalStandings) {
     else if (ev.type==="DL_FINAL") p.medals.DL[mk]++;
   }
   p.fatigue = Math.max(0, p.fatigue - (p.focus === "recovery" ? 14 : 8));
+  liveComp.crBrokenByPlayer = false;
 }
 
 function getLastHeightSemafor(a) {
