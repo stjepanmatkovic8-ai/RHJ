@@ -1880,8 +1880,7 @@ function endSeasonProcess() {
   else if (attrAvg <= 89) pts = 2;
   else pts = 1;
 
-  if (p.age >= 34) pts = 0;
-  else if (p.age >= 32) pts = Math.max(1, pts - 1);
+  if (p.age >= 32) pts = 0;
 
   p.skillPoints += pts; p.age++;
   if (p.age >= 32) { const d = p.age >= 34 ? 3 : 2; p.jump = Math.max(60, p.jump - d); p.speed = Math.max(60, p.speed - d); p.const = Math.max(65, p.const - 1); }
