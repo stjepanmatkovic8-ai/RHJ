@@ -1,4 +1,4 @@
-const CACHE_VERSION = "retro-hj-v12";
+const CACHE_VERSION = "retro-hj-v13";
 const CORE_ASSETS = [
   "./",
   "./index.html",
